@@ -1,0 +1,830 @@
+
+/* --- Estilos para el manejo de pantallas del juego --- */
+body, html {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #000;
+    overflow: hidden;
+    font-family: sans-serif;
+}
+
+
+.pantalla {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Esta clase oculta los contenedores que no necesitamos ver */
+.oculto {
+    display: none !important;
+}
+
+/*-------------------------------------------------------*/
+
+/* --------------------- Styles HUD ----------------------- */
+
+/* ── VIDA (esquina superior izquierda) ── */
+#hud {
+    position: absolute;
+    top: 15px;
+    left: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    z-index: 10;
+}
+
+#hud-label {
+    font: bold 11px 'Courier New';
+    color: white;
+    letter-spacing: 3px;
+}
+
+#hud-barra-fondo {
+    position: relative;
+    width: 220px;
+    height: 22px;
+    background: #3b2e1a;
+    border: 1.5px solid rgba(255,255,255,0.8);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+#hud-barra-relleno {
+    height: 100%;
+    width: 100%;
+    background: #2d8a2d;
+    border-radius: 3px;
+    transition: width 0.2s, background 0.3s;
+}
+
+#hud-linea-centro {
+    position: absolute;
+    top: 3px;
+    bottom: 3px;
+    left: 50%;
+    width: 1px;
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.35) 0px,
+        rgba(255,255,255,0.35) 2px,
+        transparent 2px,
+        transparent 4px
+    );
+}
+
+#hud-numero {
+    font: bold 13px 'Courier New';
+    color: white;
+    text-align: right;
+}
+
+/* ── MARCADOR ESTADIO (centrado arriba) ── */
+#marcador {
+    position: absolute;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10;
+
+    display: flex;
+    align-items: center;
+    gap: 0;
+
+    background: #1a1a1a;
+    border: 2px solid #444;
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.7);
+}
+
+/* Celda izquierda: nivel */
+#marcador-nivel {
+    padding: 6px 18px;
+    font: bold 16px 'Courier New';
+    letter-spacing: 2px;
+    color: #f0f0f0;
+    background: #1f3a1f;
+    border-right: 2px solid #444;
+}
+
+/* Separador visual central */
+#marcador-separador {
+    width: 2px;
+    height: 100%;
+    background: #444;
+}
+
+/* Celda derecha: tiempo */
+#marcador-tiempo-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 4px 18px;
+    gap: 1px;
+}
+
+#marcador-tiempo-label {
+    font: bold 9px 'Courier New';
+    letter-spacing: 2px;
+    color: #888;
+}
+
+#marcador-tiempo {
+    font: bold 20px 'Courier New';
+    color: #f5c400;
+    letter-spacing: 3px;
+}
+
+/* Parpadeo para cuando el tiempo esté por acabarse */
+#marcador-tiempo.urgente {
+    animation: parpadeo 0.6s step-start infinite;
+    color: #ff4444;
+}
+
+@keyframes parpadeo {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+}
+
+/*-------------------------------------------------------------*/
+
+/* --------------------- Menu Inicio --------------------------- */
+
+.menu-inicio {
+    background:
+        linear-gradient(90deg,
+            #2faa2f 0%, #2faa2f 10%,
+            #249624 10%, #249624 20%,
+            #2faa2f 20%, #2faa2f 30%,
+            #249624 30%, #249624 40%,
+            #2faa2f 40%, #2faa2f 50%,
+            #249624 50%, #249624 60%,
+            #2faa2f 60%, #2faa2f 70%,
+            #249624 70%, #249624 80%,
+            #2faa2f 80%, #2faa2f 90%,
+            #249624 90%, #249624 100%);
+    overflow: hidden;
+}
+
+/* Líneas de cancha */
+.menu-inicio::before {
+    content: "";
+    position: absolute;
+    inset: 7%;
+    border: 6px solid rgba(255,255,255,0.75);
+    border-radius: 6px;
+    box-shadow:
+        inset 0 0 0 999px rgba(0,0,0,0.08);
+}
+
+/* Centro de la cancha */
+.menu-inicio::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 6px solid rgba(255,255,255,0.75);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Línea central */
+.menu-inicio .linea-centro {
+    position: absolute;
+    top: 7%;
+    bottom: 7%;
+    left: 50%;
+    width: 6px;
+    background: rgba(255,255,255,0.75);
+    transform: translateX(-50%);
+}
+
+.menu-contenido {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    animation: aparecerMenu 1s ease-out;
+}
+
+.titulo-juego {
+    margin: 0;
+    font: bold 90px 'Courier New';
+    letter-spacing: 8px;
+    color: #facc15;
+    text-shadow:
+        5px 5px 0 #1f2937,
+        0 0 20px rgba(250, 204, 21, 0.8);
+}
+
+.subtitulo-juego {
+    margin: 15px 0 40px;
+    font: bold 22px 'Courier New';
+    color: white;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 0 black;
+}
+
+#btn-inicio {
+    width: 280px;
+    height: 80px;
+    border: 4px solid white;
+    border-radius: 18px;
+    background: linear-gradient(#22c55e, #15803d);
+    color: white;
+    font: bold 34px 'Courier New';
+    letter-spacing: 4px;
+    cursor: pointer;
+    box-shadow:
+        0 8px 0 #064e3b,
+        0 0 25px rgba(34, 197, 94, 0.7);
+    transition: transform 0.15s, box-shadow 0.15s;
+    animation: botonPulso 1.6s ease-in-out infinite;
+}
+
+#btn-inicio:hover {
+    transform: scale(1.08);
+    box-shadow:
+        0 8px 0 #064e3b,
+        0 0 40px rgba(250, 204, 21, 0.9);
+}
+
+#btn-inicio:active {
+    transform: translateY(6px);
+    box-shadow:
+        0 2px 0 #064e3b,
+        0 0 20px rgba(34, 197, 94, 0.7);
+}
+
+@keyframes botonPulso {
+    0%, 100% {
+        scale: 1;
+    }
+    50% {
+        scale: 1.04;
+    }
+}
+
+@keyframes aparecerMenu {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* --------------------------------------------------- */
+
+/* ---------------------- INTRO JUEGO --------------------- */
+
+#intro-juego {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #000;
+    overflow: hidden;
+    animation: ocultarIntro 6s forwards;
+}
+
+.intro-cancha {
+    position: absolute;
+    inset: 0;
+    background:
+        linear-gradient(90deg,
+            #071c0d 0%, #071c0d 10%,
+            #0d2b13 10%, #0d2b13 20%,
+            #071c0d 20%, #071c0d 30%,
+            #0d2b13 30%, #0d2b13 40%,
+            #071c0d 40%, #071c0d 50%,
+            #0d2b13 50%, #0d2b13 60%,
+            #071c0d 60%, #071c0d 70%,
+            #0d2b13 70%, #0d2b13 80%,
+            #071c0d 80%, #071c0d 90%,
+            #0d2b13 90%, #0d2b13 100%);
+    opacity: 0;
+    filter: brightness(0.55);
+    animation: aparecerCancha 1.2s forwards;
+}
+
+.intro-cancha::before {
+    content: "";
+    position: absolute;
+    inset: 8%;
+    border: 4px solid rgba(255,255,255,0.28);
+    opacity: 0;
+    animation: aparecerLineasTenues 2s 0.7s forwards;
+}
+
+.linea-centro-intro {
+    position: absolute;
+    top: 8%;
+    bottom: 8%;
+    left: 50%;
+    width: 4px;
+    background: rgba(255,255,255,0.28);
+    opacity: 0;
+    animation: aparecerLineasTenues 2s 1s forwards;
+}
+
+.circulo-centro-intro {
+    position: absolute;
+    width: 230px;
+    height: 230px;
+    border: 4px solid rgba(255,255,255,0.25);
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.4);
+    opacity: 0;
+    animation: aparecerCirculoTenue 1.7s 1.2s forwards;
+}
+
+.area {
+    position: absolute;
+    width: 170px;
+    height: 260px;
+    border: 4px solid rgba(255,255,255,0.23);
+    top: 50%;
+    transform: translateY(-50%);
+    opacity: 0;
+    animation: aparecerLineasTenues 1.5s 1.5s forwards;
+}
+
+.area-izquierda {
+    left: 8%;
+    border-left: none;
+}
+
+.area-derecha {
+    right: 8%;
+    border-right: none;
+}
+
+.niebla-intro {
+    position: absolute;
+    inset: -20%;
+    background:
+        radial-gradient(circle at 20% 55%, rgba(0,255,120,0.18), transparent 30%),
+        radial-gradient(circle at 70% 40%, rgba(0,180,90,0.15), transparent 35%),
+        radial-gradient(circle at 50% 80%, rgba(0,0,0,0.85), transparent 45%);
+    opacity: 0;
+    filter: blur(18px);
+    animation: moverNieblaTenebrosa 5s 1s forwards;
+}
+
+.oscuridad-intro {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(circle at center, transparent 0%, rgba(0,0,0,0.25) 25%, rgba(0,0,0,0.9) 80%),
+        rgba(0,0,0,0.35);
+    animation: respirarOscuridad 3s ease-in-out infinite;
+}
+
+.flash-intro {
+    position: absolute;
+    inset: 0;
+    background: rgba(180,255,210,0.8);
+    opacity: 0;
+    animation: flashMisterioso 3.2s 2s forwards;
+}
+
+.sombra {
+    position: absolute;
+    width: 85px;
+    height: 95px;
+    background: rgba(0,0,0,0.88);
+    border-radius: 45% 45% 50% 50%;
+    opacity: 0;
+    filter: blur(3px);
+    box-shadow: 0 0 35px rgba(0,0,0,0.9);
+}
+
+.sombra::before {
+    content: "";
+    position: absolute;
+    width: 52px;
+    height: 14px;
+    background: #ff1f1f;
+    top: 28px;
+    left: 16px;
+    clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+    opacity: 0.8;
+}
+
+.enemigo1 {
+    top: 34%;
+    left: 20%;
+    animation: aparicionFantasma 0.55s 2.5s forwards;
+}
+
+.enemigo2 {
+    top: 56%;
+    left: 61%;
+    animation: aparicionFantasma 0.55s 3.05s forwards;
+}
+
+.enemigo3 {
+    top: 27%;
+    left: 75%;
+    animation: aparicionFantasma 0.55s 3.55s forwards;
+}
+
+.ojo {
+    position: absolute;
+    width: 22px;
+    height: 12px;
+    background: #ff2222;
+    border-radius: 50%;
+    opacity: 0;
+    box-shadow: 0 0 18px red;
+}
+
+.ojo1 {
+    top: 48%;
+    left: 47%;
+    animation: ojosAparecen 1s 4.1s forwards;
+}
+
+.ojo2 {
+    top: 48%;
+    left: 51%;
+    animation: ojosAparecen 1s 4.1s forwards;
+}
+
+@keyframes aparecerCancha {
+    from {
+        opacity: 0;
+        transform: scale(1.15);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes aparecerLineasTenues {
+    from {
+        opacity: 0;
+        filter: blur(10px);
+    }
+    to {
+        opacity: 1;
+        filter: blur(0);
+    }
+}
+
+@keyframes aparecerCirculoTenue {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.4);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+    }
+}
+
+@keyframes moverNieblaTenebrosa {
+    from {
+        opacity: 0;
+        transform: translateX(-180px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(80px);
+    }
+}
+
+@keyframes respirarOscuridad {
+    0%, 100% {
+        opacity: 0.85;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes flashMisterioso {
+    0%, 30%, 60%, 100% {
+        opacity: 0;
+    }
+    8%, 38%, 68% {
+        opacity: 0.18;
+    }
+}
+
+@keyframes aparicionFantasma {
+    0% {
+        opacity: 0;
+        transform: scale(0.4) translateY(20px);
+    }
+    35% {
+        opacity: 1;
+        transform: scale(1.1) translateY(0);
+    }
+    100% {
+        opacity: 0;
+        transform: scale(1.6) translateY(-15px);
+    }
+}
+
+@keyframes ojosAparecen {
+    0%, 100% {
+        opacity: 0;
+    }
+    35%, 75% {
+        opacity: 1;
+    }
+}
+
+@keyframes ocultarIntro {
+    0%, 88% {
+        opacity: 1;
+        visibility: visible;
+    }
+    100% {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+}
+
+/* ---------------------------------------------- */
+
+/* --------------- Creditos --------------------- */
+
+.creditos {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    background:
+        radial-gradient(
+            circle at center,
+            rgba(20,83,45,0.4),
+            transparent 35%
+        ),
+        linear-gradient(
+            #020617,
+            #000000
+        );
+
+    overflow: hidden;
+    color: white;
+    font-family: 'Courier New', monospace;
+}
+
+/* Líneas de cancha */
+
+.creditos::before {
+    content: "";
+
+    position: absolute;
+
+    inset: 8%;
+
+    border: 4px solid rgba(255,255,255,0.18);
+}
+
+/* Círculo central */
+
+.creditos::after {
+    content: "";
+
+    position: absolute;
+
+    width: 320px;
+    height: 320px;
+
+    border-radius: 50%;
+
+    border: 4px solid rgba(255,255,255,0.12);
+
+    top: 50%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+}
+
+/* Contenido que se desplaza */
+
+.creditos-contenido {
+
+    position: absolute;
+
+    width: 88%;
+
+    left: 6%;
+
+    top: 100%;
+
+    text-align: center;
+
+    animation: subirCreditos 55s linear forwards;
+}
+
+/* Logo */
+
+.creditos h1 {
+
+    font-size: 95px;
+
+    margin-bottom: 25px;
+
+    letter-spacing: 10px;
+
+    color: #facc15;
+
+    text-shadow:
+        5px 5px 0 #111827,
+        0 0 25px #facc15,
+        0 0 50px rgba(250,204,21,0.6);
+}
+
+/* Secciones */
+
+.creditos h2 {
+
+    font-size: 46px;
+
+    color: #22c55e;
+
+    margin: 60px 0;
+
+    text-shadow:
+        0 0 15px #22c55e,
+        0 0 30px rgba(34,197,94,0.4);
+}
+
+.creditos h3 {
+
+    font-size: 30px;
+
+    color: #f97316;
+
+    margin-bottom: 25px;
+
+    text-shadow:
+        0 0 10px rgba(249,115,22,0.7);
+}
+
+/* Párrafos */
+
+.creditos p {
+
+    max-width: 1100px;
+
+    margin: 12px auto;
+
+    font-size: 21px;
+
+    line-height: 1.8;
+
+    color: rgba(255,255,255,0.95);
+}
+
+/* Espaciado entre bloques */
+
+.creditos section {
+
+    margin: 90px 0;
+}
+
+/* Texto final */
+
+.creditos .fin {
+
+    margin-top: 120px;
+
+    font-size: 70px;
+
+    color: #facc15;
+
+    letter-spacing: 10px;
+
+    text-shadow:
+        0 0 15px #facc15,
+        0 0 35px rgba(250,204,21,0.6);
+}
+
+/* Animación de créditos */
+
+@keyframes subirCreditos {
+
+    from {
+        transform: translateY(0);
+    }
+
+    to {
+        transform: translateY(-145%);
+    }
+}
+
+.creditos {
+    animation:
+        fundidoCreditos 55s linear forwards;
+}
+
+@keyframes fundidoCreditos {
+
+    0%, 90% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0;
+    }
+}
+
+/*Apartado como jugar*/
+#btn-ayuda,
+#btn-volver-ayuda {
+    width: 280px;
+    height: 70px;
+    margin-top: 20px;
+    border: 4px solid white;
+    border-radius: 18px;
+    background: linear-gradient(#f97316, #c2410c);
+    color: white;
+    font: bold 28px 'Courier New';
+    letter-spacing: 3px;
+    cursor: pointer;
+    box-shadow: 0 7px 0 #7c2d12, 0 0 25px rgba(249,115,22,0.7);
+}
+
+.ayuda {
+    background:
+        radial-gradient(circle at center, rgba(34,197,94,0.25), transparent 35%),
+        linear-gradient(#020617, #000);
+    color: white;
+    font-family: 'Courier New', monospace;
+}
+
+.ayuda-card {
+    width: 900px;
+    max-width: 90%;
+    padding: 35px;
+    border: 5px solid white;
+    border-radius: 25px;
+    background: rgba(7, 24, 46, 0.88);
+    box-shadow: 0 0 35px rgba(34,197,94,0.55);
+    text-align: center;
+}
+
+.ayuda-card h1 {
+    margin: 0 0 25px;
+    font-size: 56px;
+    color: #facc15;
+    text-shadow: 4px 4px 0 #111827;
+}
+
+.ayuda-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.ayuda-grid div {
+    padding: 18px;
+    border: 3px solid rgba(255,255,255,0.35);
+    border-radius: 16px;
+    background: rgba(255,255,255,0.08);
+}
+
+.ayuda-grid h2 {
+    margin: 0 0 10px;
+    color: #22c55e;
+}
+
+.ayuda-grid p {
+    margin: 6px 0;
+    font-size: 18px;
+}
+
+.rojo {
+    color: #ef4444;
+    font-weight: bold;
+}
+
+.azul {
+    color: #38bdf8;
+    font-weight: bold;
+}
+
+.morado {
+    color: #a855f7;
+    font-weight: bold;
+}

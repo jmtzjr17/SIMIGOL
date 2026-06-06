@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>SIMIGOL</title>
+
+    <!-- Css con todos los estilos del videojuego -->
+    <link rel="stylesheet" href="css/styles.css">
+    
+</head>
+<body>
+
+    <!-- INTRO -->
+    <div id="intro-juego">
+        <div class="intro-cancha">
+            <div class="linea-centro-intro"></div>
+            <div class="circulo-centro-intro"></div>
+            <div class="area area-izquierda"></div>
+            <div class="area area-derecha"></div>
+
+            <div class="niebla-intro"></div>
+            <div class="oscuridad-intro"></div>
+            <div class="flash-intro"></div>
+
+            <div class="sombra enemigo1"></div>
+            <div class="sombra enemigo2"></div>
+            <div class="sombra enemigo3"></div>
+
+            <div class="ojo ojo1"></div>
+            <div class="ojo ojo2"></div>
+        </div>
+    </div>
+
+
+
+    <!-- Pantalla de inicio ---------------------->
+    <div id="pantalla-inicio" class="pantalla menu-inicio">
+        <div class="linea-centro"></div>
+        <div class="balon-menu"></div>
+
+        <div class="menu-contenido">
+            <h1 class="titulo-juego">SIMIGOL</h1>
+            <p class="subtitulo-juego">Sobrevive al campo maldito</p>
+            <button id="btn-inicio">JUGAR</button>
+            <button id="btn-ayuda">CÓMO JUGAR</button>
+        </div>
+    </div>
+
+    <!-- Pantalla de como jugar -->
+    <div id="pantalla-ayuda" class="pantalla ayuda oculto">
+        <div class="ayuda-card">
+        <h1>¿CÓMO JUGAR?</h1>
+
+        <div class="ayuda-grid">
+            <div>
+                <h2>Movimiento</h2>
+                <p>Usa <b>W A S D</b> o las <b>flechas</b>.</p>
+            </div>
+
+            <div>
+                <h2>Objetivo</h2>
+                <p>Llega al <b>balón dorado</b>.</p>
+            </div>
+
+            <div>
+                <h2>PowerUps</h2>
+                <p><span class="rojo">+</span> Vida</p>
+                <p><span class="azul">⚡</span> Velocidad</p>
+                <p><span class="morado">★</span> Inmunidad</p>
+            </div>
+
+            <div>
+                <h2>Peligros</h2>
+                <p>Ten cuidado con los eventos y evita a los enemigos.</p>
+            </div>
+
+            <div>
+                <h2>Zonas</h2>
+                <p>Hay lugares por donde no conviene pasar reducen tu velocidad.</p>
+            </div>
+
+            <div>
+                <h2>Obstáculos</h2>
+                <p>Existen obstaculos que bloquean tu camino.</p>
+            </div>
+        </div>
+
+            <button id="btn-volver-ayuda">VOLVER</button>
+
+        </div>
+    </div>
+
+    <!-- PANTALLA DE JUEGO -->
+    <div id="pantalla-juego" class="pantalla oculto">
+
+        <!-- VIDA: esquina superior izquierda -->
+        <div id="hud">
+            <span id="hud-label">VIDA</span>
+            <div id="hud-barra-fondo">
+                <div id="hud-barra-relleno"></div>
+                <div id="hud-linea-centro"></div>
+            </div>
+            <span id="hud-numero">100</span>
+        </div>
+       
+        <!-- MARCADOR: centrado arriba -->
+        <div id="marcador">
+            <div id="marcador-nivel">NIVEL 1</div>
+            <div id="marcador-separador"></div>
+            <div id="marcador-tiempo-wrap">
+                <span id="marcador-tiempo-label">TIEMPO</span>
+                <span id="marcador-tiempo">--:--</span>
+            </div>
+        </div>
+       
+
+        <!------------- Canva principal del juego ----------->
+        <canvas id="panel" width="1200" height="600"></canvas>
+    </div>
+
+    <!-- Pantalla creditos -->
+    <div id="pantalla-creditos" class="creditos oculto">
+        <div id="creditos-contenido" class="creditos-contenido">
+            <h1>SIMIGOL</h1>
+            <h2>CRÉDITOS</h2>
+
+            <section>
+                <h3>Datos Académicos</h3>
+                <p>Programación Orientada a Objetos</p>
+                <p>Universidad de Colima</p>
+                <p>Facultad de Telemática</p>
+                <p>Profesor: CAMPOS SALCEDO JUAN LUIS</p>
+                <p>Semestre II - Grupo F</p>
+            </section>
+
+            <section>
+                <h3>Autor</h3>
+                <p>Jesus Martinez Jr</p>
+                <p>Programador · Tester · Diseñador · Documentador</p>
+            </section>
+
+            <section>
+                <h3>Atribución de Recursos Externos</h3>
+
+                <p>
+                    El diseño, la personalidad y el concepto visual del personaje del juego
+                    SIMIGOL incluidos en esta obra interactiva están inspirados de manera
+                    directa y humorística en la popular e icónica figura del Doctor Simi,
+                    personaje de dominio público y comercial propiedad de las Farmacias de
+                    Similares, S.A. de C.V.
+                </p>
+
+                <p>
+                    Este juego se deslinda formalmente de cualquier afiliación comercial,
+                    patrocinio, endoso o relación legal directa con la marca mencionada.
+                    La integración de este personaje se ha realizado estrictamente bajo
+                    un enfoque de parodia, sátira y homenaje cultural, sin intenciones
+                    de lucro desleal ni de generar confusión en el consumidor respecto
+                    a la autoría original de la marca.
+                </p>
+
+                <p>
+                    Todos los derechos sobre el nombre, los logotipos, los eslóganes
+                    y la imagen corporativa del Doctor Simi pertenecen exclusivamente
+                    a sus respectivos titulares legales.
+                </p>
+
+                <p>
+                    Agradecemos profundamente el impacto cultural de esta figura en el
+                    folclor contemporáneo, el cual sirvió como fuente de inspiración para
+                    enriquecer la experiencia de entretenimiento de nuestro proyecto.
+                </p>
+
+                <p>
+                    El uso de estos elementos se fundamenta en las excepciones de uso
+                    legítimo con fines artísticos y de libre expresión recreativa.
+                </p>
+            </section>
+
+            <section>
+                <h3>Música y Sonidos</h3>
+                <p>Pixabay</p>
+            </section>
+
+            <section>
+                <h3>Código</h3>
+                <p>
+                    Agradecimiento al profesor por compartir los primeros códigos que
+                    formaron la base para construir este juego, y a compañeros que
+                    también sumaron al desarrollo.
+                </p>
+            </section>
+
+            <section>
+                <h3>Herramientas</h3>
+                <p>Gemini NanoBanana · Adobe · Microsoft Clipchamp</p>
+                <p>ChatGPT · VS Code</p>
+            </section>
+
+            <section>
+                <h3>Agradecimientos Especiales</h3>
+                <p>A ti, por dedicar tiempo a jugar este videojuego.</p>
+            </section>
+
+            <h2>GRACIAS POR JUGAR</h2>
+        </div>
+    </div>
+
+        <!---------------- js principal --------------->
+        <script type="module" src="js/main.js"></script>
+   
+</body>
+</html>
